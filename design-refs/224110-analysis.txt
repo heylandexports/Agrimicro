@@ -1,0 +1,148 @@
+﻿# Layout analysis: Screenshot 2026-11-26 224110.png
+size: 1918x1075
+
+map: 150 cols x 41 rows, 13x26 px per cell
+legend: ' ' bg  '.' white card  ':' grey  '#' text  'G' green  'R' red  'Y' yellow
+
+y=   0 |                            .   ....................... ... . . . . . . .                                                                         ..  
+y=  26 |                            ::...  ................................ ... . . . . . . . . .   .                                              . .    ::  
+y=  52 |    ..... :::::::::::::     ::..                                                                                                           . .... ::  
+y=  78 |    ..... .::.::..:....     ::..                                                                                                            ..... ::  
+y= 104 |     ...   ... ....         ::..   :::###::::#######:GGGGGG                                                            YY                      .. ::  
+y= 130 |                            ::..   :#::::::::::::::::GGGGGG                                                            ::       :GG.    .GG    .. ::  
+y= 156 |                            ::..   :::::::::::::::::::GGGGG                                                          ::::::   ..    .  .....   .. ::  
+y= 182 |              .             ::..   .:....::::....:::::...::                                                          .....    ...  ..  ...:.   .. ::  
+y= 208 |            .G:             ::..                                                                                       . .                     .. ::  
+y= 234 |            .:.             ::..                                                                                                               .. ::  
+y= 260 |         .GG:GGGG:          ::................................................................................................................... ::  
+y= 286 |        ...:.:.:::          ::..................................................................................................................  ::  
+y= 312 |        ..:.::.....         ::  . ..................................................... . . . . . . .                          .GGGGGGGGGGGGGGG   ::  
+y= 338 |                            ::  :GGGGG.GG:GGGGGG.GG.                                                                           GGGGGGGGGGGGGGGGG  ::  
+y= 364 | ..                      .  ::   ..:G: . ..:::G:..:.                                                                           GGGGGGGGGGGGGGGG.  ::  
+y= 390 |.. ....            .....  . ::                                                                                                                    ::  
+y= 416 |.. ::::::         .YY:Y:  . ::  .                                  .                                                                              ::  
+y= 442 |.. .GGGGGGGGG:            . ::..                                   ...                                   ...                                   .  ::  
+y= 468 |.. .GGGGGGGGG:            . :: .    :GG:  :::::::.:::::::::        ...    GGG:  :::::::::::::            ...    :YYY  :::::.::::.              .  ::  
+y= 494 |.. ...:. :.... .....      . ::..   .RRRR  .G:GG:G.                 ...   :GGGG  ..:GGG:.                 ...    GGG.  .YYYYYYY.                .  ::  
+y= 520 |... .................... .. :: .    ....  .:.:::..                 ...    .:.   ..:..:..                 ...    :.    ....Y.Y:.                .  ::  
+y= 546 |.:GGGGGGGGGGGGGGGGGGGGGGGG. :: .   ..  .          .....            ...   . ...              .            ...   .               . ..            .  ::  
+y= 572 |.GGGGGGGGGGGGGGGGGGGGGGGGGG.:. .   :::..          .:::.            ...   ..:..          ....:            ...   ....           .:...            .  ::  
+y= 598 |.GGGGGGGGGGGGGGGGGGGGGGGGGG.   .   ::::::         .::::::          ...   ::::.          .:::::.          ...   ::::           ::::::           .  ::  
+y= 624 |.GGGGGGGGGGGGGGGGGGGGGGGGGG    .   :GGGGGGGGGGGGG..RRRRRRRRRRRRR.  ...   :GGGGGGGGGGGGG..RRRRRRRRRRRRR   ...   :GGGGGGGGGGGGG .RRRRRRRRRRRR:   .  ::  
+y= 650 | ........................      .   GG:GGGGGGGGGGGGRRRRRRRRRRRRRRR  ...   GG#GGGGGGGGGGGGRR:RRRRRRRRRRRR  ...  GGG:GGGGGGGGGGGGRR:RRRRRRRRRRR:  .  ::  
+y= 676 |    :Y.  :::::::::::::         .   GGGGGGGGGGGGGGGRRRRRRRRRRRRRRR  ...   GGGGGGGGGGGGGG.RRRRRRRRRRRRRR:  ...  .GGGGGGGGGGGGGG.RRRRRRRRRRRRRR.  .  ::  
+y= 702 |                               .                                   ...                                   ...                                   .  ::  
+y= 728 |                                ....................................  ...................................   ...................................   ::  
+y= 754 |    :RY  :::.:.                 ...................................                                                                               ::  
+y= 780 |     ..                        .                                   ..                                                                             ::  
+y= 806 |                               .     .::  :::::::                  ..                                                              ..........     ::  
+y= 832 |    ::   :::::.                .    YRRY   ..........              ..                                                          .................. ::  
+y= 858 |    .:   ......                .    RY.   .:::::::::.              ..                                                         ....................::  
+y= 884 |                               .   .               .               .                                                         .....   .GGGG:    ...::  
+y= 910 |    YY   .:..:..::.... ..      .   ::...          .:::.            ..                                                        .....  .GGGGGGG   ...::  
+y= 936 |    Y:.  .:::::.::::.....      .   ::::            ::::::          .                                                         .....  .GGGGGGG   ...::  
+y= 962 |   GGGGGG                      .   .::::::::::::.  .............   .                                                         .....   .GGGG.    ...::  
+y= 988 |  GGGGGGGG   .                 .   GGGGGGGGGGGGGGGRRRRRRRRRRRRRR:  .                                                         ..... ::::::::::. ...::  
+y=1014 |  .GGGGGG:::::..:              .   GGGGGGGGGGGGGGGRRRRRRRRRRRRRR:  .                                                          ....             ...:.  
+y=1040 |    ....                    .  .                                   .                                                          ......................  
+
+## vertical edge groups (card / sidebar boundaries)
+  x  143.. 143  width   1  peak 11% of height
+  x  146.. 146  width   1  peak 11% of height
+  x  154.. 154  width   1  peak 11% of height
+  x  168.. 168  width   1  peak 10% of height
+  x  171.. 173  width   3  peak 14% of height
+  x  178.. 179  width   2  peak 11% of height
+  x  364.. 364  width   1  peak 52% of height
+  x  377.. 377  width   1  peak 52% of height
+  x  419.. 419  width   1  peak 48% of height
+  x  456.. 456  width   1  peak 13% of height
+  x  466.. 466  width   1  peak 11% of height
+  x  479.. 480  width   2  peak 11% of height
+  x  577.. 578  width   2  peak 10% of height
+  x  653.. 653  width   1  peak 11% of height
+  x  661.. 661  width   1  peak 10% of height
+  x  686.. 687  width   2  peak 11% of height
+  x  875.. 875  width   1  peak 46% of height
+  x  911.. 911  width   1  peak 12% of height
+  x 1367..1367  width   1  peak 23% of height
+  x 1404..1404  width   1  peak 23% of height
+  x 1677..1677  width   1  peak 15% of height
+  x 1860..1860  width   1  peak 35% of height
+  x 1901..1901  width   1  peak 92% of height
+  x 1913..1913  width   1  peak 92% of height
+
+## horizontal edge groups (card top/bottom, header)
+  y  108.. 109  height   2  peak 16% of width
+  y  163.. 163  height   1  peak 17% of width
+  y  184.. 184  height   1  peak 10% of width
+  y  279.. 279  height   1  peak 75% of width
+  y  472.. 473  height   2  peak 17% of width
+  y  475.. 476  height   2  peak 15% of width
+  y  483.. 484  height   2  peak 12% of width
+  y  486.. 486  height   1  peak 15% of width
+  y  500.. 501  height   2  peak 21% of width
+  y  522.. 522  height   1  peak 10% of width
+  y  531.. 532  height   2  peak 13% of width
+  y  539.. 539  height   1  peak 15% of width
+  y  561.. 562  height   2  peak 19% of width
+  y  567.. 567  height   1  peak 10% of width
+  y  578.. 578  height   1  peak 10% of width
+  y  593.. 593  height   1  peak 10% of width
+  y  596.. 599  height   4  peak 14% of width
+  y  604.. 606  height   3  peak 15% of width
+  y  608.. 608  height   1  peak 10% of width
+  y  636.. 637  height   2  peak 16% of width
+  y  640.. 640  height   1  peak 52% of width
+  y  659.. 660  height   2  peak 12% of width
+  y  662.. 667  height   6  peak 17% of width
+  y  670.. 674  height   5  peak 21% of width
+  y  694.. 694  height   1  peak 52% of width
+  y  731.. 731  height   1  peak 66% of width
+  y  984.. 984  height   1  peak 17% of width
+  y 1038..1038  height   1  peak 18% of width
+
+## green elements (buttons, badges, active nav, icons)
+  x=  16 y= 564   328x  76  area 24928
+  x=1660 y= 328   204x  60  area 12240
+  x= 952 y= 644   184x  52  area 9568
+  x= 460 y= 644   184x  52  area 9568
+  x=1444 y= 644   184x  52  area 9568
+  x= 460 y= 988   184x  52  area 9568
+  x=1728 y= 896    84x  84  area 7056
+  x=  36 y= 960    84x  84  area 7056
+  x= 700 y= 112    68x  52  area 3536
+  x=1044 y= 504   100x  32  area 3200
+  x= 552 y= 504   100x  32  area 3200
+  x= 960 y= 472    56x  52  area 2912
+  x=1456 y= 488    44x  36  area 1584
+  x=  52 y= 464   128x  12  area 1536
+
+## text row bands (dark pixels), per region
+### sidebar 0..340
+  y   64..  80  height  17  ~cap 12px
+  y  270.. 286  height  17  ~cap 12px
+  y  304.. 318  height  15  ~cap 11px
+  y  412.. 430  height  19  ~cap 14px
+  y  461.. 472  height  12  ~cap  9px
+  y  499.. 508  height  10  ~cap  7px
+  y  562.. 636  height  75  ~cap 54px
+  y  674.. 690  height  17  ~cap 12px
+  y  763.. 782  height  20  ~cap 14px
+  y  844.. 858  height  15  ~cap 11px
+  y  928.. 942  height  15  ~cap 11px
+  y  960..1043  height  84  ~cap 60px
+
+### main 340..end
+  y  110.. 195  height  86  ~cap 62px
+  y  197.. 205  height   9  ~cap  6px
+  y  328.. 387  height  60  ~cap 43px
+  y  469.. 522  height  54  ~cap 39px
+  y  564.. 578  height  15  ~cap 11px
+  y  593.. 613  height  21  ~cap 15px
+  y  641.. 694  height  54  ~cap 39px
+  y  814.. 830  height  17  ~cap 12px
+  y  854.. 866  height  13  ~cap  9px
+  y  893.. 976  height  84  ~cap 60px
+  y  985..1038  height  54  ~cap 39px
+

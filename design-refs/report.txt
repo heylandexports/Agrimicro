@@ -1,0 +1,285 @@
+﻿# AgriGrow reference extraction
+
+source: C:\Users\haris\OneDrive\Pictures\Screenshots
+ocr engine: ready
+
+images: 23
+
+================================================================
+IMAGE 1 : Screenshot 2026-11-26 224015.png
+
+  size: 1911x1068  (DESKTOP)
+  palette overall : #FFFFFF 55%  #FFFFF0 35%  #C0E0FF 2%  #20B050 1%  #F0C020 1%  #20C060 1%  #F0C010 1%  #20A050 0%
+  palette left    : #FFFFF0 87%  #FFFFFF 13%  #FFF0F0 0%  #FFF0E0 0%
+  palette centre  : #FFFFFF 57%  #FFFFF0 14%  #C0E0FF 5%  #20B050 4%
+  palette right   : #FFFFFF 95%  #FFFFF0 5%  #FFF0E0 0%
+  palette top 16% : #FFFFF0 66%  #FFFFFF 33%  #FFF0F0 1%  #FFF0E0 0%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 2 : Screenshot 2026-11-26 224027.png
+
+  size: 1902x1048  (DESKTOP)
+  palette overall : #FFFFFF 61%  #FFFFF0 28%  #F0F0F0 3%  #F0FFF0 2%  #20C060 1%  #10A050 1%  #0060B0 1%  #0050B0 1%
+  palette left    : #FFFFF0 58%  #FFFFFF 33%  #F0F0F0 3%  #10A050 2%
+  palette centre  : #FFFFFF 64%  #FFFFF0 21%  #F0F0F0 4%  #F0FFF0 3%
+  palette right   : #FFFFFF 86%  #FFFFF0 4%  #20C060 3%  #F0F0F0 2%
+  palette top 16% : #FFFFF0 65%  #FFFFFF 31%  #20C060 1%  #0060B0 1%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 3 : Screenshot 2026-11-26 224034.png
+
+  size: 1905x1063  (DESKTOP)
+  palette overall : #FFFFFF 52%  #FFFFF0 38%  #FFF0F0 3%  #FFF0E0 2%  #20B050 1%  #F0F0D0 1%  #F0F0F0 1%  #FFF0D0 1%
+  palette left    : #FFFFF0 84%  #FFFFFF 11%  #FFF0F0 3%  #FFF0E0 2%
+  palette centre  : #FFFFFF 57%  #FFFFF0 23%  #FFF0F0 3%  #FFF0E0 3%
+  palette right   : #FFFFFF 89%  #FFFFF0 7%  #FFF0E0 2%  #FFF0F0 2%
+  palette top 16% : #FFFFF0 69%  #FFFFFF 30%  #FFF0F0 1%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 4 : Screenshot 2026-11-26 224050.png
+
+  size: 1890x1060  (DESKTOP)
+  palette overall : #FFFFFF 49%  #FFFFF0 40%  #FFF0F0 3%  #FFF0E0 3%  #F0FFF0 1%  #20B050 1%  #FFF0D0 1%  #F0F0D0 1%
+  palette left    : #FFFFF0 85%  #FFFFFF 9%  #FFF0F0 3%  #FFF0E0 2%
+  palette centre  : #FFFFFF 59%  #FFFFF0 19%  #F0FFF0 4%  #FFF0F0 4%
+  palette right   : #FFFFFF 78%  #FFFFF0 15%  #FFF0F0 2%  #FFF0E0 2%
+  palette top 16% : #FFFFF0 61%  #FFFFFF 27%  #FFF0F0 6%  #FFF0E0 4%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 5 : Screenshot 2026-11-26 224110.png
+
+  size: 1918x1075  (DESKTOP)
+  palette overall : #FFFFFF 57%  #FFFFF0 18%  #F0F0F0 9%  #F0FFF0 3%  #10A050 2%  #20B050 1%  #F04040 1%  #E0F0E0 1%
+  palette left    : #FFFFF0 41%  #FFFFFF 31%  #F0F0F0 11%  #10A050 3%
+  palette centre  : #FFFFFF 71%  #F0F0F0 9%  #FFFFF0 7%  #F0FFF0 3%
+  palette right   : #FFFFFF 68%  #F0F0F0 8%  #FFFFF0 5%  #F0FFF0 4%
+  palette top 16% : #FFFFFF 56%  #FFFFF0 21%  #F0F0F0 12%  #F0FFF0 3%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 6 : Screenshot 2026-11-26 224126.png
+
+  size: 1890x1078  (DESKTOP)
+  palette overall : #FFFFFF 46%  #F0FFF0 18%  #FFFFF0 16%  #F0F0F0 9%  #10A050 2%  #E0F0F0 1%  #F04040 1%  #E0F0E0 1%
+  palette left    : #FFFFF0 38%  #FFFFFF 31%  #F0F0F0 11%  #F0FFF0 6%
+  palette centre  : #FFFFFF 54%  #F0FFF0 25%  #F0F0F0 8%  #FFFFF0 5%
+  palette right   : #FFFFFF 53%  #F0FFF0 22%  #F0F0F0 8%  #10A050 3%
+  palette top 16% : #FFFFF0 36%  #FFFFFF 30%  #F0F0F0 17%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 7 : Screenshot 2026-11-26 224135.png
+
+  size: 1918x1074  (DESKTOP)
+  palette overall : #FFFFFF 50%  #FFFFF0 19%  #F0F0F0 10%  #FFF0FF 8%  #9030F0 2%  #F04040 2%  #F0FFF0 1%  #E0F0E0 1%
+  palette left    : #FFFFF0 39%  #FFFFFF 30%  #F0F0F0 13%  #FFF0FF 3%
+  palette centre  : #FFFFFF 61%  #FFF0FF 11%  #F0F0F0 9%  #FFFFF0 7%
+  palette right   : #FFFFFF 57%  #FFF0FF 10%  #F0F0F0 9%  #FFFFF0 8%
+  palette top 16% : #FFFFF0 46%  #FFFFFF 19%  #F0F0F0 19%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 8 : Screenshot 2026-11-26 224143.png
+
+  size: 1918x1075  (DESKTOP)
+  palette overall : #FFFFFF 53%  #FFFFF0 18%  #F0F0F0 12%  #F06010 2%  #F0FFF0 2%  #E0FFE0 1%  #D0D0D0 1%  #E0F0E0 1%
+  palette left    : #FFFFF0 39%  #FFFFFF 32%  #F0F0F0 12%  #20B050 2%
+  palette centre  : #FFFFFF 65%  #F0F0F0 12%  #FFFFF0 7%  #F06010 4%
+  palette right   : #FFFFFF 61%  #F0F0F0 12%  #FFFFF0 7%  #F0FFF0 4%
+  palette top 16% : #FFFFF0 44%  #FFFFFF 21%  #F0F0F0 18%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 9 : Screenshot 2026-11-26 224153.png
+
+  size: 1912x1077  (DESKTOP)
+  palette overall : #FFFFFF 64%  #FFFFF0 21%  #F0F0F0 4%  #FFF0F0 1%  #F0FFF0 1%  #20B050 1%  #E0F0E0 1%  #909090 1%
+  palette left    : #FFFFF0 44%  #FFFFFF 37%  #F0F0F0 7%  #20B050 2%
+  palette centre  : #FFFFFF 77%  #FFFFF0 11%  #F0F0F0 4%  #E0F0E0 1%
+  palette right   : #FFFFFF 80%  #FFFFF0 6%  #F0F0F0 3%  #FFF0E0 2%
+  palette top 16% : #FFFFF0 47%  #FFFFFF 25%  #F0F0F0 12%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 10 : Screenshot 2026-11-26 224217.png
+
+  size: 1918x1071  (DESKTOP)
+  palette overall : #FFFFFF 55%  #FFFFF0 25%  #F0F0F0 6%  #10A050 5%  #F0FFF0 2%  #E0F0E0 1%  #20B050 1%  #FFF0F0 1%
+  palette left    : #FFFFF0 50%  #FFFFFF 27%  #F0F0F0 8%  #10A050 2%
+  palette centre  : #FFFFFF 67%  #FFFFF0 15%  #10A050 6%  #F0F0F0 5%
+  palette right   : #FFFFFF 71%  #FFFFF0 9%  #10A050 6%  #F0F0F0 4%
+  palette top 16% : #FFFFFF 57%  #FFFFF0 23%  #F0F0F0 11%  #F0FFF0 3%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 11 : Screenshot 2026-11-26 224227.png
+
+  size: 1906x1078  (DESKTOP)
+  palette overall : #FFFFFF 54%  #FFFFF0 22%  #F0F0F0 10%  #FFFFE0 3%  #90D0A0 2%  #F0FFF0 1%  #20B050 1%  #909090 1%
+  palette left    : #FFFFF0 49%  #FFFFFF 33%  #F0F0F0 5%  #20B050 2%
+  palette centre  : #FFFFFF 71%  #FFFFF0 12%  #F0F0F0 7%  #90D0A0 4%
+  palette right   : #FFFFFF 59%  #F0F0F0 19%  #FFFFE0 6%  #FFFFF0 5%
+  palette top 16% : #FFFFFF 38%  #FFFFF0 35%  #F0F0F0 15%  #F0FFF0 3%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 12 : Screenshot 2026-11-26 224238.png
+
+  size: 1918x1077  (DESKTOP)
+  palette overall : #FFFFFF 56%  #FFFFF0 28%  #F0F0F0 4%  #E0E0E0 1%  #E0F0E0 1%  #10A050 1%  #20B050 1%  #101010 1%
+  palette left    : #FFFFF0 60%  #FFFFFF 22%  #F0F0F0 5%  #20B050 2%
+  palette centre  : #FFFFFF 66%  #FFFFF0 20%  #F0F0F0 4%  #E0E0E0 2%
+  palette right   : #FFFFFF 80%  #FFFFF0 5%  #F0F0F0 3%  #FFF0E0 1%
+  palette top 16% : #FFFFFF 41%  #FFFFF0 33%  #F0F0F0 11%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 13 : Screenshot 2026-11-26 224246.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 60%  #FFFFF0 24%  #F0F0F0 5%  #E0E0E0 1%  #E0F0E0 1%  #20B050 1%  #F0FFF0 1%  #101010 1%
+  palette left    : #FFFFF0 52%  #FFFFFF 29%  #F0F0F0 6%  #20B050 2%
+  palette centre  : #FFFFFF 73%  #FFFFF0 12%  #F0F0F0 5%  #E0E0E0 2%
+  palette right   : #FFFFFF 78%  #FFFFF0 8%  #F0F0F0 2%  #E0E0E0 1%
+  palette top 16% : #FFFFF0 37%  #FFFFFF 37%  #F0F0F0 12%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 14 : Screenshot 2026-11-26 224256.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 57%  #FFFFF0 20%  #F0F0F0 10%  #F0FFF0 3%  #20B050 1%  #E0F0F0 1%  #909090 1%  #101010 1%
+  palette left    : #FFFFF0 51%  #FFFFFF 28%  #F0F0F0 7%  #20B050 2%
+  palette centre  : #FFFFFF 73%  #F0F0F0 12%  #FFFFF0 6%  #F0FFF0 3%
+  palette right   : #FFFFFF 69%  #F0F0F0 11%  #FFFFF0 5%  #F0FFF0 5%
+  palette top 16% : #FFFFF0 39%  #FFFFFF 36%  #F0F0F0 15%  #F0FFF0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 15 : Screenshot 2026-11-26 224303.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 33%  #FFFFF0 24%  #F0F0F0 14%  #FFF0E0 5%  #FFFFE0 4%  #FFFFD0 3%  #FFF0F0 2%  #F0F0FF 2%
+  palette left    : #FFFFF0 53%  #FFFFFF 15%  #F0F0F0 9%  #FFFFE0 5%
+  palette centre  : #FFFFFF 40%  #F0F0F0 19%  #FFFFF0 10%  #FFFFE0 6%
+  palette right   : #FFFFFF 42%  #F0F0F0 15%  #FFF0E0 14%  #FFFFF0 10%
+  palette top 16% : #FFFFF0 47%  #FFFFFF 27%  #F0F0F0 17%  #F0FFF0 4%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 16 : Screenshot 2026-11-26 224317.png
+
+  size: 1914x907  (DESKTOP)
+  palette overall : #FFFFFF 46%  #FFFFF0 17%  #F0F0F0 10%  #F0C020 7%  #F0C010 4%  #F0FFF0 4%  #E0F0E0 1%  #20B050 1%
+  palette left    : #FFFFF0 42%  #FFFFFF 24%  #F0F0F0 10%  #F0C010 4%
+  palette centre  : #FFFFFF 57%  #F0F0F0 11%  #F0C020 11%  #FFFFF0 5%
+  palette right   : #FFFFFF 55%  #F0F0F0 9%  #F0C020 8%  #F0FFF0 6%
+  palette top 16% : #FFFFF0 40%  #FFFFFF 25%  #F0F0F0 15%  #E0F0E0 7%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 17 : Screenshot 2026-11-26 224324.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 55%  #FFFFF0 21%  #F0F0F0 9%  #E0F0E0 1%  #F0FFF0 1%  #5040E0 1%  #20B050 1%  #101010 1%
+  palette left    : #FFFFF0 45%  #FFFFFF 29%  #F0F0F0 10%  #20B050 2%
+  palette centre  : #FFFFFF 70%  #F0F0F0 10%  #FFFFF0 8%  #5040E0 2%
+  palette right   : #FFFFFF 65%  #FFFFF0 10%  #F0F0F0 8%  #F0FFF0 2%
+  palette top 16% : #FFFFF0 47%  #FFFFFF 18%  #F0F0F0 18%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 18 : Screenshot 2026-11-26 224329.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFF0 31%  #FFF0F0 24%  #FFFFE0 21%  #FFFFFF 8%  #F0F0F0 4%  #E02020 1%  #E0F0E0 1%  #20B050 1%
+  palette left    : #FFFFF0 52%  #FFF0F0 11%  #FFFFE0 10%  #FFFFFF 6%
+  palette centre  : #FFF0F0 30%  #FFFFE0 29%  #FFFFF0 23%  #FFFFFF 5%
+  palette right   : #FFF0F0 31%  #FFFFE0 25%  #FFFFF0 18%  #FFFFFF 12%
+  palette top 16% : #FFFFF0 54%  #FFFFFF 19%  #F0F0F0 13%  #E0F0E0 6%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 19 : Screenshot 2026-11-26 224401.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 52%  #FFFFF0 39%  #FFF0F0 2%  #FFF0E0 2%  #20B050 1%  #FFF0D0 1%  #F0F0D0 1%  #F0F0F0 1%
+  palette left    : #FFFFF0 84%  #FFFFFF 10%  #FFF0F0 3%  #FFF0E0 2%
+  palette centre  : #FFFFFF 57%  #FFFFF0 24%  #FFF0E0 3%  #FFF0F0 3%
+  palette right   : #FFFFFF 88%  #FFFFF0 8%  #FFF0E0 2%  #FFF0F0 1%
+  palette top 16% : #FFFFF0 69%  #FFFFFF 31%  #FFF0F0 1%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 20 : Screenshot 2026-11-26 224412.png
+
+  size: 1903x1078  (DESKTOP)
+  palette overall : #FFFFFF 47%  #FFFFF0 41%  #FFF0F0 3%  #FFF0E0 2%  #F0FFF0 1%  #F0F0F0 1%  #FFF0D0 1%  #20B050 1%
+  palette left    : #FFFFF0 84%  #FFFFFF 10%  #FFF0F0 3%  #FFF0E0 2%
+  palette centre  : #FFFFFF 60%  #FFFFF0 19%  #FFF0F0 4%  #FFF0E0 3%
+  palette right   : #FFFFFF 73%  #FFFFF0 18%  #FFF0F0 2%  #FFF0E0 2%
+  palette top 16% : #FFFFF0 61%  #FFFFFF 27%  #FFF0F0 6%  #FFF0E0 4%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 21 : Screenshot 2026-11-26 224423.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 64%  #FFFFF0 13%  #F0F0F0 9%  #20B050 3%  #F0FFF0 1%  #20C060 1%  #E0E0E0 1%  #FFF0F0 1%
+  palette left    : #FFFFFF 64%  #FFFFF0 13%  #F0F0F0 10%  #20B050 3%
+  palette centre  : #FFFFFF 67%  #F0F0F0 10%  #FFFFF0 9%  #20B050 2%
+  palette right   : #FFFFFF 60%  #FFFFF0 18%  #F0F0F0 6%  #20B050 3%
+  palette top 16% : #FFFFFF 60%  #FFFFF0 18%  #F0F0F0 11%  #E0E0E0 5%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 22 : Screenshot 2026-11-26 224432.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 64%  #FFFFF0 23%  #F0F0F0 4%  #E0E0E0 1%  #F0FFF0 1%  #FFF0F0 1%  #90D0A0 1%  #FFF0E0 1%
+  palette left    : #FFFFF0 47%  #FFFFFF 42%  #F0F0F0 5%  #E0E0E0 1%
+  palette centre  : #FFFFFF 73%  #FFFFF0 15%  #F0F0F0 5%  #90D0A0 3%
+  palette right   : #FFFFFF 78%  #FFFFF0 7%  #F0F0F0 4%  #FFF0E0 2%
+  palette top 16% : #FFFFFF 62%  #FFFFF0 17%  #F0F0F0 11%  #E0E0E0 5%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+IMAGE 23 : Screenshot 2026-11-26 224449.png
+
+  size: 1918x1078  (DESKTOP)
+  palette overall : #FFFFFF 59%  #FFFFF0 23%  #F0F0F0 5%  #E0F0E0 4%  #F0FFF0 1%  #E0E0E0 1%  #20B050 1%  #FFF0F0 1%
+  palette left    : #FFFFF0 52%  #FFFFFF 37%  #F0F0F0 5%  #E0E0E0 1%
+  palette centre  : #FFFFFF 68%  #FFFFF0 10%  #F0F0F0 7%  #E0F0E0 6%
+  palette right   : #FFFFFF 73%  #FFFFF0 7%  #E0F0E0 5%  #F0F0F0 4%
+  palette top 16% : #FFFFFF 62%  #FFFFF0 18%  #F0F0F0 11%  #E0E0E0 5%
+
+  ocr failed: Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.Int32".
+
+================================================================
+END OF REPORT

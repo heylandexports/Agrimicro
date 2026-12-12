@@ -1,0 +1,32 @@
+# ---- Vite / Node ----
+node_modules/
+dist/
+dist-ssr/
+.smoke/
+.smoke-flow/
+*.local
+.vite/
+
+# ---- Secrets: never commit these ----
+.env
+.env.local
+.env.*.local
+.firebase/
+serviceAccountKey.json
+*-service-account.json
+functions/.env
+functions/lib/
+
+# ---- Firebase emulator / logs ----
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebaserc.local
+
+# ---- Editor / OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo

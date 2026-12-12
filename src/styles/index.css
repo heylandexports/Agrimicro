@@ -1,0 +1,1018 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AgriGrow — design tokens
+   Palette comes from the AgriGrow brand brief (fresh green + white on a very
+   light grey canvas). Three adjustments were made after measuring real WCAG
+   ratios, because the brief's bright green cannot carry text:
+
+   - #26D153 is 2.03:1 on white. It stays the BRAND accent — icons, progress
+     fills, chart series, glows, hover borders — and never sits under text.
+   - Solid green surfaces that carry white text (buttons, active nav pill, the
+     voice-assistant mic) use #0B8034 (5.06:1).
+   - Large green headings use #0E8F3B (4.19:1) which clears the 3:1 large-text
+     bar at the 30–42px sizes the brief asks for.
+   - Secondary text is #6B6660 (5.68:1 on white); the brief's #817D78 is kept
+     as --color-subtle for non-text/large use only (4.09:1).
+   - Points numerals use #8A6100 (5.54:1); #D99400 is the trophy/glow colour.
+
+   Every pairing used in the UI was checked; see README "Accessibility".
+   ========================================================================== */
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #171717;
+  --color-muted: #6b6660;
+  --color-subtle: #817d78;
+  --color-canvas: #fffff0;
+  --color-card: #ffffff;
+  --color-line: #e6ece7;
+  --color-line-green: #d3f6de;
+
+  --color-primary: #26d153;      /* brand — decorative / fills only */
+  --color-primary-ink: #0b8034;  /* accessible interactive green */
+  --color-primary-dark: #14a848;
+  --color-primary-hover: #0e8f3b; /* large green headings, hovers */
+  --color-deep: #064a21;
+  --color-leaf: #26d153;
+  --color-mint: #e7fbed;
+  --color-accent: #facc15;
+  --color-accent-deep: #8a6100;
+  --color-warn-bg: #fef9c3;
+  --color-success-bg: #dcfce7;
+  --color-danger: #ef4444;       /* decorative fills */
+  --color-danger-ink: #b91c1c;   /* text + solid danger buttons */
+  --color-danger-bg: #fee2e2;
+  --color-points: #d99400;       /* trophy / glow */
+  --color-points-ink: #8a6100;
+
+  --radius-card: 0.9rem;
+  --shadow-soft: 0 1px 2px rgba(16, 40, 24, 0.04), 0 10px 26px -18px rgba(16, 40, 24, 0.28);
+  --shadow-card: 0 1px 2px rgba(16, 40, 24, 0.04), 0 14px 32px -22px rgba(16, 40, 24, 0.3);
+  --shadow-green: 0 1px 2px rgba(16, 40, 24, 0.04), 0 26px 54px -38px rgba(38, 209, 83, 0.6);
+  --shadow-lift: 0 2px 4px rgba(16, 40, 24, 0.05), 0 22px 44px -26px rgba(16, 40, 24, 0.34);
+}
+
+:root {
+  color-scheme: light;
+  --gg-sidebar: 310px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tamil renders noticeably taller — give it a little more breathing room. */
+html[lang="ta"] body,
+.lang-ta {
+  font-family: "Noto Sans Tamil", "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary-ink);
+}
+
+/* --- Focus: always visible, never removed --------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--color-primary-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-deep);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+  outline-color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* --- Layout helpers ------------------------------------------------------- */
+.gg-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+@media (min-width: 1024px) {
+  .gg-shell {
+    grid-template-columns: var(--gg-sidebar) minmax(0, 1fr);
+  }
+}
+
+.gg-main {
+  min-width: 0;
+  max-width: 1560px;
+  padding: 1.1rem 1rem 3rem;
+  /* Leaves room for the mobile bottom nav plus the floating voice mic that sits
+     just above it, so neither covers the last card. */
+  padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .gg-main {
+    padding: 1.4rem 1.5rem 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gg-main {
+    padding: 1.75rem 2.25rem 3rem;
+  }
+}
+
+/* --- Sidebar -------------------------------------------------------------- */
+/* The reference app shares the cream page colour with the sidebar and keeps its
+   inner cards white. */
+.gg-aside {
+  background: var(--color-canvas);
+  border-right: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 1024px) {
+  .gg-aside {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+}
+
+.gg-aside-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.1rem 1rem 1rem;
+  gap: 0.85rem;
+}
+
+.gg-profile-card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.gg-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-mint);
+  color: var(--color-primary-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--color-line-green);
+}
+
+/* Points card — matches the reference: label + value on one row, bar, hint. */
+.gg-points-card {
+  border-radius: 16px;
+  padding: 0.85rem 0.9rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.gg-points-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gg-points-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #d6f2de;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.gg-points-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #0b8034 100%);
+}
+
+.gg-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  margin-bottom: 4px;
+  text-decoration: none;
+  color: #3c423d;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  min-height: 56px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gg-nav:hover {
+  background: #f1f6f2;
+  color: var(--color-ink);
+}
+
+.gg-nav svg {
+  flex-shrink: 0;
+  color: #6f7a71;
+  transition: color 0.15s ease;
+}
+
+.gg-nav:hover svg {
+  color: var(--color-primary-ink);
+}
+
+/* Active pill: accessible deep green with white text (5.06:1). The brand
+   #26D153 appears as the left accent bar and the glow underneath. */
+.gg-nav.is-active,
+.gg-nav.is-active:hover {
+  background: var(--color-primary-ink);
+  color: #fff;
+  box-shadow:
+    inset 3px 0 0 0 var(--color-primary),
+    0 10px 22px -16px rgba(11, 128, 52, 0.95);
+}
+
+.gg-nav.is-active svg {
+  color: #fff;
+}
+
+.gg-nav-label {
+  min-width: 0;
+}
+
+.gg-nav-group-label {
+  margin: 0.9rem 0.4rem 0.3rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+/* --- Surfaces ------------------------------------------------------------- */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.card-flat {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(101, 209, 131, 0.5) 0%, rgba(101, 209, 131, 0) 55%),
+    linear-gradient(135deg, #064a21 0%, #0b8034 55%, #0e8f3b 100%);
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 22px);
+}
+
+/* --- Dashboard header card ------------------------------------------------ */
+.gg-hero-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-green);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.gg-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -60px -120px auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, rgba(38, 209, 83, 0.14) 0%, rgba(38, 209, 83, 0) 68%);
+  pointer-events: none;
+}
+
+.gg-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.05rem + 1.5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--color-primary-hover);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.gg-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1rem + 0.7vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-primary-hover);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.gg-stat-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .gg-stat-grid {
+    gap: 0.85rem;
+  }
+}
+
+.gg-hero-stat {
+  text-align: center;
+  padding: 0.4rem 0.35rem;
+  border-left: 1px solid var(--color-line);
+  min-width: 0;
+}
+
+.gg-hero-stat:first-child {
+  border-left: none;
+}
+
+@media (max-width: 420px) {
+  .gg-hero-stat:first-child {
+    border-left: none;
+  }
+}
+
+/* Three hero stats squeeze below ~400px; drop to two per row. */
+@media (max-width: 400px) {
+  .gg-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .gg-hero-stat {
+    border-left: none;
+  }
+}
+
+.gg-hero-stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary-ink);
+  margin: 0;
+}
+
+.gg-hero-stat-label {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 768px) {
+  .gg-hero-stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+/* --- Shared responsive grids ----------------------------------------------
+   Cards are capped as well as fluid: the minmax(min(), max) pair keeps a row
+   filling the available width while stopping any single card growing past
+   "medium". auto-fit (not auto-fill) lets a short row close up instead of
+   leaving holes, and the max track is what actually bounds card size. */
+.gg-grid,
+.gg-grid-stats,
+.gg-grid-tiles,
+.gg-grid-panels {
+  display: grid;
+  gap: 0.8rem;
+  justify-content: start;
+  min-width: 0;
+}
+
+.gg-grid-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 13rem));
+}
+
+.gg-grid-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 17.5rem));
+}
+
+.gg-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 24rem));
+}
+
+.gg-grid-panels {
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 40rem));
+}
+
+@media (min-width: 768px) {
+  .gg-grid-stats { gap: 0.85rem; }
+  .gg-grid-tiles { gap: 0.9rem; }
+  .gg-grid { gap: 1rem; }
+}
+
+/* --- Product cards -------------------------------------------------------- */
+.gg-product-grid {
+  display: grid;
+  gap: 0.9rem;
+  justify-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+@media (min-width: 640px) {
+  .gg-product-grid {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gg-product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 15rem));
+  }
+}
+
+.gg-product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  padding: 0.95rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  min-width: 0;
+}
+
+.gg-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--color-line-green);
+}
+
+.gg-product-media {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: linear-gradient(145deg, #f4fdf6 0%, #e7fbed 100%);
+  border: 1px solid var(--color-line-green);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.gg-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gg-product-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.gg-product-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.gg-product-figures {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.15rem;
+}
+
+.gg-product-figure {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gg-product-figure dt {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.gg-product-figure dd {
+  margin: 0.05rem 0 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.gg-stock-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+/* --- Stock / status badges ------------------------------------------------ */
+.gg-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.gg-stock-in {
+  background: var(--color-success-bg);
+  color: #16612f;
+  border-color: #bbf7d0;
+}
+
+.gg-stock-low {
+  background: var(--color-warn-bg);
+  color: var(--color-accent-deep);
+  border-color: #fde68a;
+}
+
+.gg-stock-out {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-ink);
+  border-color: #fecaca;
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;          /* rural usability: big touch targets */
+  padding: 0.7rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--color-primary-ink);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(11, 128, 52, 0.95);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #0a7132;
+}
+
+/* The bright brand green — safe only where the label is dark or the fill is
+   purely decorative. */
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+.btn-accent:hover:not(:disabled) {
+  background: #e8b62c;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-line-green);
+  background: var(--color-mint);
+  color: var(--color-primary-ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary-ink);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-mint);
+}
+
+.btn-danger {
+  background: #fff;
+  border-color: #fbd5d5;
+  color: var(--color-danger-ink);
+}
+.btn-danger:hover:not(:disabled) {
+  background: #fff5f5;
+  border-color: #f5b5b5;
+}
+
+/* Solid stock stepper buttons (dashboard / products). */
+.btn-stock {
+  min-height: 40px;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  gap: 0.3rem;
+}
+
+.btn-stock-up {
+  background: var(--color-primary-ink);
+  color: #fff;
+}
+.btn-stock-up:hover:not(:disabled) {
+  background: #0a7132;
+}
+
+.btn-stock-down {
+  background: #fff;
+  border-color: #f3c7c7;
+  color: var(--color-danger-ink);
+}
+.btn-stock-down:hover:not(:disabled) {
+  background: #fff5f5;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.875rem;
+  border-radius: 0.6rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 0.7rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover {
+  background: var(--color-mint);
+  border-color: var(--color-line-green);
+}
+
+/* --- Floating voice assistant -------------------------------------------- */
+.gg-voice {
+  position: fixed;
+  right: 0.85rem;
+  bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+@media (min-width: 1024px) {
+  .gg-voice {
+    right: 1.6rem;
+    bottom: 1.6rem;
+  }
+}
+
+.gg-voice-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  padding: 0.75rem 0.75rem 0.6rem;
+  width: 138px;
+  box-shadow:
+    0 0 0 6px rgba(38, 209, 83, 0.07),
+    0 0 26px 2px rgba(250, 204, 21, 0.20),
+    0 18px 38px -20px rgba(11, 128, 52, 0.55);
+}
+
+/* Phones: the pill collapses to the bare circular mic so it covers as little
+   page content as possible. */
+@media (max-width: 639px) {
+  .gg-voice-pill {
+    width: auto;
+    padding: 0;
+    gap: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  /* Two-class selectors so these still win over the base rules further down. */
+  .gg-voice-pill .gg-voice-label,
+  .gg-voice-pill .gg-voice-hint {
+    display: none;
+  }
+}
+
+.gg-voice-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.gg-voice-hint {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.gg-voice-mic {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-ink) 100%);
+  box-shadow: 0 10px 22px -12px rgba(11, 128, 52, 0.95);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex-shrink: 0;
+}
+
+.gg-voice-mic:hover {
+  transform: scale(1.04);
+}
+
+.gg-voice-mic.is-listening {
+  background: linear-gradient(135deg, #0e8f3b 0%, #064a21 100%);
+  animation: gg-voice-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes gg-voice-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(38, 209, 83, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(38, 209, 83, 0); }
+}
+
+.gg-voice-panel {
+  width: min(92vw, 340px);
+  max-height: min(58vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  padding: 0.9rem;
+  box-shadow: 0 26px 54px -30px rgba(16, 40, 24, 0.5);
+}
+
+/* --- Forms ---------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d8e3da;
+  border-radius: 0.7rem;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-primary-ink);
+  outline: 2px solid rgba(11, 122, 56, 0.3);
+  outline-offset: 1px;
+}
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: #b3282d;
+  background: #fffafa;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: #7b8794;
+}
+
+/* --- Badges / chips ------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-green { background: var(--color-mint); color: #16612f; border-color: var(--color-line-green); }
+.badge-amber { background: var(--color-warn-bg); color: var(--color-accent-deep); border-color: #fde68a; }
+.badge-red   { background: var(--color-danger-bg); color: var(--color-danger-ink); border-color: #fecaca; }
+.badge-blue  { background: #eff5fd; color: #1e4f8a; border-color: #d3e2f6; }
+.badge-grey  { background: #f2f4f1; color: #3f4a44; border-color: #e2e8e3; }
+
+/* --- Tables --------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  /* Single-axis overflow also clips the other axis, so a couple of pixels of
+     slack keep outline rings from being cut off at the edges. */
+  padding: 2px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-line);
+  background: #fff;
+}
+table.gg {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.gg th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  padding: 0.65rem 0.9rem;
+  background: #f6faf7;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+table.gg td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid #eef3ef;
+  vertical-align: middle;
+}
+
+/* Wide tables scroll inside their card instead of pushing the page sideways —
+   this has to hold at every width now that panels have a capped track size. */
+table.gg {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table.gg tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- Skeletons ------------------------------------------------------------ */
+@keyframes gg-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.skeleton {
+  background: #e9f0ea;
+  border-radius: 0.5rem;
+  animation: gg-pulse 1.4s ease-in-out infinite;
+}
+
+/* --- Motion --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Print: QR batch labels ---------------------------------------------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-label {
+    break-inside: avoid;
+    border: 1px dashed #333;
+  }
+}

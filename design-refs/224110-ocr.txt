@@ -1,0 +1,119 @@
+﻿# OCR: Screenshot 2026-11-26 224110.png
+# columns: x y w h ~fontpx  text     (coordinates are ORIGINAL image pixels)
+
+=== REGION full  origin=(0,0) size=1918x1075 scale=1x
+x= 141 y=  63 w= 157 h= 23 ~ 17px  Rajesh Kumar
+x= 139 y=  95 w= 101 h= 14 ~ 10px  View Profile
+x= 460 y= 120 w= 234 h= 34 ~ 26px  Dashboard
+x=1780 y= 129 w=  21 h= 28 ~ 21px  8
+x=1670 y= 130 w=  35 h= 27 ~ 20px  15
+x=1527 y= 156 w=  67 h= 20 ~ 15px  2450
+x=1757 y= 173 w=  66 h= 16 ~ 12px  Orders
+x=1645 y= 174 w=  87 h= 15 ~ 11px  Products
+x= 458 y= 178 w= 266 h= 22 ~ 16px  Welcome back, Farmer!
+x=1531 y= 194 w=  59 h= 16 ~ 12px  Points
+x= 125 y= 268 w= 110 h= 24 ~ 18px  AgriGrow
+x= 114 y= 304 w= 132 h= 15 ~ 11px  Farmer Portal
+x= 421 y= 345 w= 247 h= 27 ~ 20px  Your Products
+x=1734 y= 349 w= 103 h= 17 ~ 13px  Add Stock
+x= 243 y= 411 w=  67 h= 20 ~ 15px  2450
+x=  50 y= 413 w=  61 h= 16 ~ 12px  Points
+x= 550 y= 469 w= 210 h= 23 ~ 17px  Organic Tomatoes
+x=1043 y= 469 w= 162 h= 23 ~ 17px  Fresh Spinach
+x=1535 y= 469 w= 133 h= 18 ~ 14px  Sweet Corn
+x=  50 y= 496 w= 206 h= 18 ~ 14px  2550 points to next level
+x= 566 y= 509 w=  67 h= 14 ~ 10px  in stock
+x=1058 y= 509 w=  67 h= 14 ~ 10px  in stock
+x=1551 y= 510 w=  81 h= 13 ~ 10px  low stock
+x= 458 y= 563 w=  60 h= 16 ~ 12px  Stock:
+x= 662 y= 563 w=  54 h= 16 ~ 12px  Price:
+x= 950 y= 563 w=  60 h= 16 ~ 12px  Stock:
+x=1154 y= 563 w=  54 h= 16 ~ 12px  Price:
+x=1443 y= 563 w=  60 h= 16 ~ 12px  Stock:
+x=1646 y= 563 w=  54 h= 16 ~ 12px  Price:
+x= 117 y= 591 w= 148 h= 17 ~ 13px  Your Products
+x= 458 y= 593 w=  63 h= 20 ~ 15px  150 kg
+x= 661 y= 593 w=  69 h= 21 ~ 16px  U5/kg
+x= 950 y= 593 w=  55 h= 20 ~ 15px  80 kg
+x=1153 y= 593 w=  70 h= 21 ~ 16px  001kg
+x=1645 y= 593 w=  69 h= 21 ~ 16px  e25/kg
+x= 482 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x= 680 y= 658 w= 138 h= 20 ~ 15px  V Stock (-10)
+x= 974 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x=1172 y= 658 w= 138 h= 20 ~ 15px  V Stock (-10)
+x=1466 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x=1665 y= 658 w= 137 h= 20 ~ 15px  V Stock (-10)
+x= 120 y= 675 w= 165 h= 16 ~ 12px  Orders Received
+x= 121 y= 760 w=  64 h= 19 ~ 14px  Export
+x= 550 y= 813 w=  85 h= 18 ~ 14px  Carrots
+x= 121 y= 844 w=  64 h= 19 ~ 14px  Import
+x= 566 y= 855 w= 106 h= 14 ~ 10px  out of-stock
+x= 458 y= 907 w=  60 h= 16 ~ 12px  Stock:
+x= 662 y= 907 w=  54 h= 16 ~ 12px  Price:
+x= 120 y= 928 w= 202 h= 16 ~ 12px  Weather Predictions
+x= 458 y= 937 w=  42 h= 20 ~ 15px  O kg
+x= 661 y= 937 w=  69 h= 21 ~ 16px  051kg
+x=1704 y= 999 w= 132 h= 14 ~ 10px  Voice Assistant
+x= 680 y=1001 w= 138 h= 20 ~ 15px  V Stock (-10)
+x= 482 y=1002 w= 141 h= 20 ~ 15px  f Stock (+10)
+x= 120 y=1012 w=  94 h= 15 ~ 11px  Vouchers
+
+=== REGION sidebar  origin=(0,0) size=400x1075 scale=2x
+x= 140 y=  62 w= 158 h= 24 ~ 18px  Rajesh Kumar
+x= 139 y=  95 w= 101 h= 14 ~ 10px  View Profile
+x= 124 y= 268 w= 110 h= 24 ~ 18px  AgriGrow
+x= 114 y= 304 w= 132 h= 16 ~ 12px  Farmer Portal
+x= 242 y= 410 w=  68 h= 20 ~ 15px  2450
+x=  50 y= 412 w=  60 h= 16 ~ 12px  Points
+x=  50 y= 496 w= 206 h= 18 ~ 14px  2550 points to next level
+x= 116 y= 590 w= 148 h= 17 ~ 13px  Your Products
+x= 120 y= 675 w= 164 h= 16 ~ 12px  Orders Received
+x= 120 y= 760 w=  64 h= 20 ~ 15px  Export
+x= 120 y= 844 w=  64 h= 20 ~ 15px  Import
+x= 120 y= 928 w= 202 h= 16 ~ 12px  Weather Predictions
+x= 120 y=1012 w=  94 h= 16 ~ 12px  Vouchers
+
+=== REGION main  origin=(400,0) size=1518x1075 scale=1.6x
+x= 459 y= 119 w= 235 h= 34 ~ 26px  Dashboard
+x=1670 y= 129 w=  36 h= 27 ~ 20px  15
+x=1780 y= 129 w=  21 h= 28 ~ 21px  8
+x=1527 y= 156 w=  67 h= 21 ~ 16px  2450
+x=1645 y= 173 w=  87 h= 16 ~ 12px  Products
+x=1757 y= 173 w=  66 h= 16 ~ 12px  Orders
+x= 458 y= 178 w= 266 h= 22 ~ 16px  Welcome back, Farmer!
+x=1531 y= 194 w=  59 h= 16 ~ 12px  Points
+x= 421 y= 344 w= 247 h= 27 ~ 20px  Your Products
+x=1734 y= 349 w= 103 h= 17 ~ 13px  Add Stock
+x= 550 y= 468 w= 210 h= 24 ~ 18px  Organic Tomatoes
+x=1042 y= 469 w= 162 h= 23 ~ 17px  Fresh Spinach
+x=1534 y= 469 w= 133 h= 19 ~ 14px  Sweet Corn
+x= 566 y= 509 w=  68 h= 14 ~ 10px  in stock
+x=1058 y= 509 w=  67 h= 14 ~ 10px  in stock
+x=1551 y= 509 w=  82 h= 14 ~ 10px  low stock
+x= 661 y= 562 w=  54 h= 17 ~ 13px  Price:
+x=1154 y= 562 w=  54 h= 17 ~ 13px  Price:
+x=1646 y= 562 w=  54 h= 17 ~ 13px  Price:
+x= 458 y= 563 w=  61 h= 16 ~ 12px  Stock:
+x= 950 y= 563 w=  60 h= 16 ~ 12px  Stock:
+x=1442 y= 563 w=  60 h= 16 ~ 12px  Stock:
+x= 661 y= 592 w=  69 h= 21 ~ 16px  U5/kg
+x=1152 y= 592 w=  70 h= 21 ~ 16px  OO/kg
+x=1645 y= 592 w=  69 h= 21 ~ 16px  e25/kg
+x= 458 y= 593 w=  64 h= 21 ~ 16px  150 kg
+x= 949 y= 593 w=  56 h= 21 ~ 16px  80 kg
+x= 481 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x= 680 y= 658 w= 138 h= 20 ~ 15px  V Stock (-10)
+x= 974 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x=1172 y= 658 w= 138 h= 20 ~ 15px  V Stock (-10)
+x=1466 y= 658 w= 141 h= 20 ~ 15px  f Stock (+10)
+x=1665 y= 658 w= 137 h= 20 ~ 15px  V Stock (-10)
+x= 550 y= 812 w=  85 h= 19 ~ 14px  Carrots
+x= 566 y= 854 w= 106 h= 14 ~ 10px  out of-stock
+x= 458 y= 907 w=  61 h= 16 ~ 12px  Stock:
+x= 661 y= 907 w=  54 h= 16 ~ 12px  price:
+x= 661 y= 936 w=  69 h= 22 ~ 16px  05/kg
+x= 458 y= 937 w=  42 h= 21 ~ 16px  O kg
+x=1704 y= 999 w= 132 h= 14 ~ 10px  Voice Assistant
+x= 481 y=1001 w= 141 h= 20 ~ 15px  f Stock (+10)
+x= 680 y=1001 w= 138 h= 20 ~ 15px  V Stock (-10)
+

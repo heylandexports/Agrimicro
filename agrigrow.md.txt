@@ -1,0 +1,327 @@
+AgriGrow Farmer Portal – Dashboard UI Design
+
+Redesign the AgriGrow Farmer Portal dashboard to closely match the attached reference screenshot. Follow the same visual structure, layout, spacing, component styling, and colour palette.
+
+1. Design Theme
+
+Create a modern, clean, premium agricultural SaaS dashboard with:
+
+White and very light grey backgrounds.
+
+Fresh green as the primary brand colour.
+
+Rounded white cards with subtle shadows.
+
+Minimal, spacious layouts.
+
+Clean typography and clear visual hierarchy.
+
+Smooth hover effects and subtle animations.
+
+Professional dashboard appearance, not a generic admin template.
+
+2. Exact Colour Palette
+
+Use these colours consistently throughout the application:
+
+Element
+
+Colour
+
+Primary green
+
+#16B653
+
+Dark green
+
+#119B4B
+
+Hover green
+
+#0E8F43
+
+Main background
+
+#F7F9F7
+
+Card background
+
+#FFFFFF
+
+Primary text
+
+#171717
+
+Secondary text
+
+#817D78
+
+Light green background
+
+#E8F8ED
+
+Green border
+
+#D7EFDF
+
+Success badge
+
+#DCFCE7
+
+Warning yellow
+
+#FACC15
+
+Warning background
+
+#FEF9C3
+
+Danger red
+
+#EF4444
+
+Danger background
+
+#FEE2E2
+
+Points highlight
+
+#D99400
+
+Do not introduce unrelated colours. Maintain a consistent green-and-white agricultural identity.
+
+3. Left Sidebar
+
+Create a fixed vertical sidebar approximately 310px wide on desktop.
+
+Include:
+
+Farmer profile card with profile picture, farmer name and View Profile.
+
+AgriGrow logo with green leaf icon.
+
+Farmer Portal label.
+
+Points card showing total points and progress towards the next level.
+
+Navigation menu with icons and labels:
+
+Your Products
+
+Orders Received
+
+Export
+
+Import
+
+Weather Predictions
+
+Vouchers
+
+Farmer Community
+
+Disaster Management
+
+Government Schemes
+
+Awareness Hub
+
+AI Agricultural Assistant
+
+Analytics
+
+Settings
+
+Sidebar styling:
+
+White/light-grey background.
+
+Rounded profile and points cards.
+
+Active navigation item uses a bright green background (#16B653), white text and rounded corners.
+
+Inactive items use dark text and subtle hover backgrounds.
+
+Sidebar should scroll independently when necessary.
+
+4. Dashboard Header
+
+Create a large white rounded header card with subtle green shadow.
+
+Left side:
+
+Large Dashboard heading in green.
+
+Welcome message: "Welcome back, Farmer! 👨‍🌾"
+
+Right side:
+
+Trophy icon.
+
+Total farmer points.
+
+Total products.
+
+Total orders.
+
+Use green for numerical highlights and grey for descriptions.
+
+Add a notification bell icon at the top-right corner.
+
+5. Your Products Section
+
+Display the heading "Your Products" in large bold green text.
+
+Place a bright green "+ Add Stock" button on the right.
+
+Display products using a responsive three-column card grid on desktop.
+
+Each product card must contain:
+
+Large product emoji or image.
+
+Product name.
+
+Stock status badge.
+
+Available stock quantity in kg.
+
+Price per kg.
+
+Green "Stock (+10)" button.
+
+Red "Stock (-10)" button.
+
+Example products:
+
+Organic Tomatoes – 150 kg – ₹45/kg – In Stock.
+
+Fresh Spinach – 80 kg – ₹30/kg – In Stock.
+
+Sweet Corn – 5 kg – ₹25/kg – Low Stock.
+
+Carrots – 0 kg – ₹35/kg – Out of Stock.
+
+Status colours:
+
+In Stock: light green badge with dark green text.
+
+Low Stock: pale yellow badge with dark yellow/brown text.
+
+Out of Stock: pale red badge with dark red text.
+
+Product cards should have:
+
+White background.
+
+16–20px border radius.
+
+Soft shadow.
+
+Comfortable internal padding.
+
+Consistent card heights.
+
+Smooth hover lift effect.
+
+6. Floating Voice Assistant
+
+Add a floating Voice Assistant card at the bottom-right corner.
+
+Include:
+
+White rounded container.
+
+Green circular microphone button.
+
+Microphone icon in white.
+
+"Voice Assistant" label.
+
+Soft yellow-green glow around the component.
+
+The microphone should support voice interaction when connected to the voice assistant functionality.
+
+7. UI Interactions
+
+Implement:
+
+Functional Add Stock button.
+
+Increase and decrease stock actions.
+
+Stock status updates automatically.
+
+Notification interaction.
+
+Sidebar navigation.
+
+Product card hover animations.
+
+Responsive buttons and transitions.
+
+Dynamic dashboard statistics based on actual database records.
+
+Do not leave buttons as decorative elements.
+
+8. Typography and Spacing
+
+Use Inter or Poppins font.
+
+Dashboard title: 38–42px, bold.
+
+Section headings: 30–32px, bold.
+
+Product names: 21–23px, semibold.
+
+Body text: 16–18px.
+
+Secondary labels: 14–16px.
+
+Use generous spacing between sections.
+
+Maintain consistent alignment and padding.
+
+9. Responsive Design
+
+Desktop:
+
+Fixed left sidebar.
+
+Three-column product grid.
+
+Wide dashboard header.
+
+Tablet:
+
+Collapsible sidebar.
+
+Two-column product grid.
+
+Mobile:
+
+Sidebar becomes a hamburger/drawer navigation.
+
+Single-column product cards.
+
+Dashboard statistics become compact.
+
+Header and action buttons adapt to screen width.
+
+No horizontal overflow.
+
+10. Important Implementation Instructions
+
+Preserve all existing AgriGrow functionality, backend connections, authentication, database records and business logic.
+
+Do not replace real database data with hardcoded demo data.
+
+Apply this design consistently to the existing Farmer Portal.
+
+Reuse existing components wherever possible.
+
+Keep the UI clean, lightweight, accessible and responsive.
+
+Ensure the final result closely resembles the attached reference screenshot.
+
+Design goal: A premium, modern agricultural dashboard with a fresh green-and-white theme, rounded cards, a fixed sidebar, clean product management cards and a floating voice assistant.

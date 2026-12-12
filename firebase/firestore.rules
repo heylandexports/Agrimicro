@@ -1,0 +1,346 @@
+rules_version = '2';
+
+/* ==========================================================================
+   AgriGrow – Farmer Portal :: Cloud Firestore security rules
+   --------------------------------------------------------------------------
+   Principles
+   1. The client is never trusted with a role. Administrative access is the
+      `admin` CUSTOM CLAIM set by functions/src/admin/setRole.ts using the Admin
+      SDK. `request.auth.token.role` cannot be written from the browser.
+   2. Farmers own their records: every write is checked against the uid in the
+      document, not against a value the page claims.
+   3. Money fields (payments, payment verification) are written only by Cloud
+      Functions with the Admin SDK, which bypasses these rules by design.
+   4. Public read is limited to what a QR scan or the landing page needs:
+      productBatches, published community posts, and reference content
+      (schemes, vouchers, articles, market prices).
+   5. Farmers cannot change their own farmerId, uid or verification status.
+   ========================================================================== */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ----------------------------- helpers ------------------------------ */
+    function signedIn() {
+      return request.auth != null;
+    }
+    function uid() {
+      return request.auth.uid;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.role == 'admin';
+    }
+    function isOwnerField(field) {
+      return signedIn() && resource.data[field] == uid();
+    }
+    function willOwnField(field) {
+      return signedIn() && request.resource.data[field] == uid();
+    }
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    /* ------------------------------ users ------------------------------- */
+    match /users/{userId} {
+      allow read: if signedIn() && (uid() == userId || isAdmin());
+      // Self-registration: a new user may only create their own document and
+      // cannot self-assign a privileged role.
+      allow create: if signedIn()
+        && uid() == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'farmer';
+      // Own profile fields may be updated. Role, uid and farmerId are frozen.
+      allow update: if signedIn()
+        && uid() == userId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.farmerId == resource.data.farmerId;
+      allow update: if isAdmin()
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    /* -------------------------- farmerProfiles -------------------------- */
+    match /farmerProfiles/{profileId} {
+      allow read: if signedIn() && (uid() == profileId || isAdmin());
+      allow create: if signedIn()
+        && uid() == profileId
+        && request.resource.data.uid == uid()
+        && request.resource.data.verificationStatus == 'unverified';
+      // A farmer may edit farm details but never their own verification badge.
+      allow update: if signedIn()
+        && uid() == profileId
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.farmerId == resource.data.farmerId
+        && request.resource.data.verificationStatus == resource.data.verificationStatus;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /* ----------------------------- products ----------------------------- */
+    match /products/{productId} {
+      // Available listings are readable by any signed-in user; a farmer always
+      // sees their own paused and sold-out listings.
+      allow read: if isAdmin()
+        || (signedIn() && (resource.data.farmerId == uid() || resource.data.availability == 'available'));
+      allow create: if signedIn()
+        && willOwnField('farmerId');
+      allow update, delete: if signedIn() && isOwnerField('farmerId');
+      allow update, delete: if isAdmin();
+    }
+
+    match /productCategories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    /* --------------------------- productBatches ------------------------- */
+    // Public read: this is exactly what a consumer gets when they scan a batch
+    // QR code. The document is written to contain only public identity fields.
+    match /productBatches/{batchId} {
+      allow read: if true;
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow update, delete: if signedIn() && isOwnerField('farmerId');
+      allow update, delete: if isAdmin();
+    }
+
+    /* ------------------------------ orders ------------------------------ */
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      // Orders are created by the buyer side / a Cloud Function. Allowing the
+      // farmer's own creation keeps demo + manual entry working, while money
+      // fields are still recalculated by updateOrderStatus in production.
+      allow create: if signedIn() && willOwnField('farmerId');
+      // Farmer may move the order through fulfilment only — never rewrite the
+      // buyer, quantity, price or goods amount.
+      allow update: if signedIn()
+        && resource.data.farmerId == uid()
+        && changed().hasOnly([
+          'status', 'timeline', 'transportId', 'transportCharge',
+          'totalAmount', 'cancelReason', 'updatedAt'
+        ])
+        && request.resource.data.farmerId == resource.data.farmerId
+        && request.resource.data.goodsAmount == resource.data.goodsAmount
+        && request.resource.data.pricePerUnit == resource.data.pricePerUnit
+        && request.resource.data.quantity == resource.data.quantity
+        && request.resource.data.buyer == resource.data.buyer
+        && request.resource.data.paymentStatus == resource.data.paymentStatus;
+      allow update: if isAdmin();
+      // Order documents are never deleted — cancellation is a status.
+      allow delete: if false;
+    }
+
+    match /orderItems/{itemId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    /* ----------------------------- payments ----------------------------- */
+    // Readable by the farmer they belong to; never writable from a browser.
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow write: if false;
+    }
+
+    /* ---------------------------- deliveries ---------------------------- */
+    match /deliveries/{deliveryId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create, update: if isAdmin();
+      allow update: if signedIn() && resource.data.farmerId == uid();
+      allow delete: if false;
+    }
+
+    /* -------------------------- logistics records ----------------------- */
+    match /transportPartners/{partnerId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /transportAssignments/{assignmentId} {
+      // Signed-in read supports route grouping ("who else is going to Chennai
+      // on Thursday"). No buyer contact details are stored on this document.
+      allow read: if signedIn();
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow update: if signedIn() && isOwnerField('farmerId');
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /* ------------------------ market & weather data --------------------- */
+    match /marketPrices/{priceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /pricePredictions/{predictionId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow delete: if signedIn() && isOwnerField('farmerId');
+      allow write: if isAdmin();
+    }
+
+    match /demandPredictions/{forecastId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow delete: if signedIn() && isOwnerField('farmerId');
+      allow write: if isAdmin();
+    }
+
+    match /weatherData/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // District-level alerts from the AgriGrow rule engine. They contain no
+    // personal data, so other farmers in the district may read them.
+    match /weatherAlerts/{alertId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.source == 'AgriGrow rule engine';
+      allow delete: if isAdmin();
+    }
+
+    /* ----------------------- disaster / emergency ----------------------- */
+    match /disasterReports/{reportId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow update, delete: if isAdmin();
+    }
+
+    match /emergencyRequests/{requestId} {
+      // Private to the owner and administrators, exactly as the UI says.
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn()
+        && willOwnField('farmerId')
+        && request.resource.data.routedToAuthority == false;
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------------------------- community ----------------------------- */
+    match /communityPosts/{postId} {
+      // Single-document reads respect moderation; list queries are limited to
+      // signed-in farmers and the UI filters hidden posts out of the feed.
+      allow get: if resource.data.hidden == false || isAdmin()
+        || (signedIn() && resource.data.authorId == uid());
+      allow list: if signedIn();
+      allow create: if signedIn()
+        && willOwnField('authorId')
+        && request.resource.data.hidden == false
+        && request.resource.data.reportedBy.size() == 0;
+      // Owner edits content; anyone signed in may add their like or a report.
+      allow update: if signedIn() && resource.data.authorId == uid()
+        && changed().hasOnly(['title', 'body', 'images', 'category', 'commentCount', 'answersAccepted', 'updatedAt']);
+      allow update: if signedIn()
+        && changed().hasOnly(['likes', 'reportedBy', 'commentCount', 'updatedAt']);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.authorId == uid());
+    }
+
+    match /communityComments/{commentId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && willOwnField('authorId')
+        && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId));
+      allow update: if signedIn() && resource.data.authorId == uid()
+        && changed().hasOnly(['likes', 'body']);
+      allow delete: if isAdmin() || (signedIn() && resource.data.authorId == uid());
+    }
+
+    match /communityFollows/{followId} {
+      allow read: if signedIn()
+        && (resource.data.followerId == uid() || resource.data.followingId == uid());
+      allow create: if signedIn()
+        && request.resource.data.followerId == uid()
+        && request.resource.data.followingId != uid();
+      allow delete: if signedIn() && resource.data.followerId == uid();
+      allow write: if isAdmin();
+    }
+
+    /* ------------------------- reference content ------------------------ */
+    // Curated by administrators, readable by everyone (landing page too).
+    match /governmentSchemes/{schemeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /vouchers/{voucherId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /awarenessArticles/{articleId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /voucherRedemptions/{redemptionId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn() && willOwnField('farmerId');
+      // Only the platform/partner marks a reservation as used.
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /schemeRecommendations/{recommendationId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.farmerId == uid());
+      allow create: if signedIn() && willOwnField('farmerId');
+      allow delete: if signedIn() && isOwnerField('farmerId');
+      allow write: if isAdmin();
+    }
+
+    match /awarenessBookmarks/{bookmarkId} {
+      allow read, delete: if signedIn() && resource.data.userId == uid();
+      allow create: if signedIn() && request.resource.data.userId == uid();
+      allow update: if false;
+    }
+
+    /* --------------------------- notifications -------------------------- */
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.userId == uid();
+      allow read: if isAdmin();
+      // A farmer may write an announcement to themselves only. Broadcasts in
+      // production go through functions/src/notifications/send.ts.
+      allow create: if signedIn()
+        && request.resource.data.userId == uid();
+      allow create: if isAdmin();
+      // Recipient may only flip the read flag.
+      allow update: if signedIn()
+        && resource.data.userId == uid()
+        && changed().hasOnly(['read']);
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------------------------- assistant ----------------------------- */
+    match /conversations/{conversationId} {
+      allow read, update, delete: if signedIn() && resource.data.userId == uid();
+      allow create: if signedIn() && request.resource.data.userId == uid();
+      allow read, delete: if isAdmin();
+    }
+
+    match /chatMessages/{messageId} {
+      allow read: if signedIn() && resource.data.userId == uid();
+      allow create: if signedIn() && request.resource.data.userId == uid();
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    /* ------------------------------ reviews ----------------------------- */
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if signedIn() && willOwnField('authorId');
+      allow update, delete: if isAdmin();
+    }
+
+    /* ----------------------------- auditLogs ---------------------------- */
+    // Written by Cloud Functions only. Developers may read in the console.
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    /* ------------------------------ default ----------------------------- */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,67 @@
+rules_version = '2';
+
+/* ==========================================================================
+   AgriGrow – Farmer Portal :: Cloud Storage security rules
+   Paths written by the app:
+     uploads/products/{uid}/{file}   product listing photos  (public read)
+     uploads/profiles/{uid}/{file}   farmer profile photo    (signed-in read)
+     uploads/community/{uid}/{file}  community photos        (signed-in read)
+     uploads/disaster/{uid}/{file}   crop-damage evidence    (owner + admin)
+     uploads/emergency/{uid}/{file}  emergency photos        (owner + admin)
+   Only images, only the owner's own folder, hard 5 MB ceiling.
+   ========================================================================== */
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.role == 'admin';
+    }
+    function isOwner(ownerUid) {
+      return signedIn() && request.auth.uid == ownerUid;
+    }
+    function validImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    match /uploads/products/{ownerUid}/{fileName} {
+      allow read: if true;
+      allow write: if isOwner(ownerUid) && validImage();
+      allow delete: if isOwner(ownerUid) || isAdmin();
+    }
+
+    match /uploads/profiles/{ownerUid}/{fileName} {
+      allow read: if signedIn();
+      allow write: if isOwner(ownerUid) && validImage();
+      allow delete: if isOwner(ownerUid) || isAdmin();
+    }
+
+    match /uploads/community/{ownerUid}/{fileName} {
+      allow read: if signedIn();
+      allow write: if isOwner(ownerUid) && validImage();
+      allow delete: if isOwner(ownerUid) || isAdmin();
+    }
+
+    // Evidence for damage claims and emergencies: private to the farmer and
+    // administrators. Never publicly readable.
+    match /uploads/disaster/{ownerUid}/{fileName} {
+      allow read: if isOwner(ownerUid) || isAdmin();
+      allow write: if isOwner(ownerUid) && validImage();
+      allow delete: if isAdmin();
+    }
+
+    match /uploads/emergency/{ownerUid}/{fileName} {
+      allow read: if isOwner(ownerUid) || isAdmin();
+      allow write: if isOwner(ownerUid) && validImage();
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
